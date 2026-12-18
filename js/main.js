@@ -119,28 +119,48 @@
     }));
   }
 
-  /* ---------- Copier l'adresse email ---------- */
+  /* ---------- Copier l'adresse email (tous les boutons .js-copy) ---------- */
+  async function copyText(text) {
+    try { await navigator.clipboard.writeText(text); return true; }
+    catch {
+      const t = document.createElement('textarea');
+      t.value = text; t.setAttribute('readonly', ''); t.className = 'sr-only';
+      document.body.appendChild(t); t.select();
+      let ok = false; try { ok = document.execCommand('copy'); } catch { ok = false; }
+      t.remove(); return ok;
+    }
+  }
+  function notify(msg) {
+    const toast = $('#toast'); if (!toast) return;
+    toast.textContent = msg; toast.classList.add('is-on');
+    clearTimeout(notify.t); notify.t = setTimeout(() => toast.classList.remove('is-on'), 2200);
+  }
   function initCopy() {
-    const btn = $('#copyBtn');
-    const toast = $('#toast');
-    if (!btn) return;
-    btn.addEventListener('click', async () => {
-      const mail = btn.dataset.copy;
-      let ok = false;
-      try { await navigator.clipboard.writeText(mail); ok = true; }
-      catch {
-        const t = document.createElement('textarea');
-        t.value = mail; t.setAttribute('readonly', ''); t.className = 'sr-only';
-        document.body.appendChild(t); t.select();
-        try { ok = document.execCommand('copy'); } catch { ok = false; }
-        t.remove();
-      }
-      if (toast) {
-        toast.textContent = ok ? 'Adresse email copiée' : 'Copie impossible : sélectionnez l’adresse manuellement';
-        toast.classList.add('is-on');
-        setTimeout(() => toast.classList.remove('is-on'), 2000);
-      }
+    $$('.js-copy').forEach((btn) => btn.addEventListener('click', async () => {
+      const ok = await copyText(btn.dataset.copy);
+      notify(ok ? 'Adresse email copiée : ' + btn.dataset.copy : 'Copie impossible : sélectionnez l’adresse manuellement');
+    }));
+  }
+
+  /* ---------- Menu « Envoyer un email » ---------- */
+  function initMailMenu() {
+    const btn = $('#mailBtn'), list = $('#mailList'), wrap = $('#mailmenu');
+    if (!btn || !list || !wrap) return;
+    const items = () => $$('a, button', list);
+    const setOpen = (open, focusFirst = false) => {
+      list.hidden = !open; btn.setAttribute('aria-expanded', String(open));
+      if (open && focusFirst) items()[0]?.focus();
+    };
+    btn.addEventListener('click', () => setOpen(list.hidden, false));
+    btn.addEventListener('keydown', (e) => { if (e.key === 'ArrowDown') { e.preventDefault(); setOpen(true, true); } });
+    list.addEventListener('keydown', (e) => {
+      const it = items(); const i = it.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown') { e.preventDefault(); it[(i + 1) % it.length].focus(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); it[(i - 1 + it.length) % it.length].focus(); }
     });
+    items().forEach((el) => el.addEventListener('click', () => setOpen(false)));
+    document.addEventListener('click', (e) => { if (!wrap.contains(e.target)) setOpen(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !list.hidden) { setOpen(false); btn.focus(); } });
   }
 
   /* ---------- Visionneuse de captures (accessible au clavier) ---------- */
@@ -232,6 +252,6 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     initScrollUI(); initMenu(); initScrollSpy(); initReveal(); initTyping();
-    initSkillFilter(); initCopy(); initLightbox(); initWatchFeed(); initYear();
+    initSkillFilter(); initCopy(); initMailMenu(); initLightbox(); initWatchFeed(); initYear();
   });
 })();
