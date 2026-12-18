@@ -420,6 +420,25 @@ section { padding: 112px 0; position: relative; }
 .footer .container { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
 .footer a:hover { color: var(--text); }
 
+/* Menu « Envoyer un email » */
+.mailmenu { position: relative; }
+.mailmenu__chev { width: 16px !important; height: 16px !important; transition: transform .25s var(--ease); }
+#mailBtn[aria-expanded="true"] .mailmenu__chev { transform: rotate(180deg); }
+.mailmenu__list {
+  position: absolute; left: 0; top: calc(100% + 8px); z-index: 20; min-width: 290px;
+  padding: 6px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border-2);
+  box-shadow: 0 24px 50px -20px rgba(0, 0, 0, .9); animation: mmIn .18s var(--ease);
+}
+@keyframes mmIn { from { opacity: 0; transform: translateY(-6px); } }
+.mailmenu__list a, .mailmenu__list button {
+  display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 9px 12px;
+  border-radius: 8px; font-size: 14.5px; text-align: left; color: var(--text); transition: background .15s;
+}
+.mailmenu__list a:hover, .mailmenu__list button:hover, .mailmenu__list a:focus-visible, .mailmenu__list button:focus-visible { background: rgba(79, 140, 255, .14); }
+.mm-ic { width: 26px; height: 26px; border-radius: 7px; display: grid; place-items: center; font-weight: 700; font-size: 13px; background: rgba(148, 163, 184, .12); color: var(--muted); flex: none; }
+.mm-g { background: rgba(234, 67, 53, .16); color: #f28b82; }
+.mm-o { background: rgba(0, 120, 212, .18); color: #6cb8f6; }
+
 /* 14. VISIONNEUSE, NOTIFICATIONS, RETOUR EN HAUT ===================== */
 .toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; background: var(--accent); color: #fff; font-weight: 500; font-size: 14px; padding: 11px 18px; border-radius: 10px; z-index: 120; transition: opacity .3s, transform .3s; }
 .toast.is-on { opacity: 1; transform: translate(-50%, 0); }
