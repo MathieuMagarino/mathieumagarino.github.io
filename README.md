@@ -23,6 +23,6 @@ docs/               CV et comptes rendus en PDF
 - **Certification obtenue** : dans la section Objectifs, remplacer `<span class="badge badge--muted">Visée</span>` par `<span class="badge badge--ok">Obtenue · 2027</span>`.
 - **Stage trouvé** : modifier l'encart « Recherche de stage » (section Parcours) et la ligne « Statut » de la carte d'accueil.
 
-## Après la mise en ligne
+## Adresse du site
 
-Remplacer `VOTRE-ADRESSE` dans la balise `canonical` de `index.html` (actuellement en commentaire), et passer l'adresse de `og:image` en adresse complète (`https://…/assets/og-image.png`) pour que l'aperçu s'affiche sur LinkedIn et les messageries.
+https://mathieumagarino.github.io
