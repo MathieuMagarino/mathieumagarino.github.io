@@ -23,6 +23,10 @@ docs/               CV et comptes rendus en PDF
 - **Certification obtenue** : dans la section Objectifs, remplacer `<span class="badge badge--muted">Visée</span>` par `<span class="badge badge--ok">Obtenue · 2027</span>`.
 - **Stage trouvé** : modifier l'encart « Recherche de stage » (section Parcours) et la ligne « Statut » de la carte d'accueil.
 
+## Version des fichiers
+
+Après une modification de `css/style.css` ou d'un fichier `js/`, augmenter le numéro `?v=2` (par exemple en `?v=3`) dans `index.html`, sinon les navigateurs des visiteurs peuvent garder l'ancienne version en cache.
+
 ## Adresse du site
 
 https://mathieumagarino.github.io
