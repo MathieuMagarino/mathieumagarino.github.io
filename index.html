@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="fr" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Sécurité côté client : seules les ressources du site et les polices Google sont autorisées -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <title>Mathieu Magarino · Étudiant BTS SIO SISR · Systèmes, réseaux et cybersécurité</title>
+  <meta name="description" content="Portfolio de Mathieu Magarino, étudiant en BTS SIO option SISR à Dole. Projets en administration système (Debian, LAMP, GLPI), développement et cybersécurité. Recherche de stage.">
+  <meta name="author" content="Mathieu Magarino">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0a0e17">
+  <!-- À compléter une fois le site en ligne (adresse définitive) :
+  <link rel="canonical" href="https://VOTRE-ADRESSE/">
+  -->
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Mathieu Magarino · BTS SIO SISR">
+  <meta property="og:description" content="Systèmes, réseaux et cybersécurité. Projets, compétences, veille technologique. Recherche de stage.">
+  <meta property="og:image" content="assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mathieu Magarino, étudiant BTS SIO option SISR">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/boot.js"></script>
+  <script src="js/veille.js" defer></script>
+  <script src="js/main.js" defer></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Mathieu Magarino",
+    "jobTitle": "Étudiant en BTS SIO, option SISR",
+    "email": "mailto:mathieumagarino25@gmail.com",
+    "address": { "@type": "PostalAddress", "addressLocality": "Dole", "postalCode": "39100", "addressCountry": "FR" },
+    "alumniOf": [{ "@type": "CollegeOrUniversity", "name": "Université de Franche-Comté" }],
+    "knowsAbout": ["Debian", "GLPI", "MariaDB", "C#"]
+  }
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Aller au contenu</a>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="glow glow--1" aria-hidden="true"></div>
+  <div class="glow glow--2" aria-hidden="true"></div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <!-- ================= NAVIGATION ================= -->
+  <header class="nav" id="nav">
+    <nav class="container nav__inner" aria-label="Navigation principale">
+      <a href="#accueil" class="brand"><span class="brand__mk" aria-hidden="true">MM</span>Mathieu Magarino</a>
+      <button class="burger" id="burger" type="button" aria-controls="menu" aria-expanded="false" aria-label="Ouvrir le menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav__menu" id="menu">
+        <li><a href="#profil">Profil</a></li>
+        <li><a href="#competences">Compétences</a></li>
+        <li><a href="#projets">Projets</a></li>
+        <li><a href="#laboratoire">Laboratoire</a></li>
+        <li><a href="#veille">Veille</a></li>
+        <li><a href="#objectifs">Objectifs</a></li>
+        <li><a href="#contact" class="nav__cta">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <!-- ================= ACCUEIL ================= -->
+    <section class="hero" id="accueil" aria-labelledby="hero-title">
+      <div class="container hero__grid">
+        <div>
+          <p class="status reveal"><span class="status__dot" aria-hidden="true"></span>Recherche de stage · systèmes, réseaux, cybersécurité</p>
+          <h1 id="hero-title" class="reveal d1">Mathieu<br><span class="grad">Magarino</span></h1>
+          <p class="hero__role reveal d2"><span class="sr-only">Étudiant BTS SIO option SISR, futur pentester.</span><span aria-hidden="true"><span class="pr">&gt;</span> <span id="typed">Étudiant BTS SIO · option SISR</span><span class="hero__caret"></span></span></p>
+          <p class="hero__lead reveal d2">
+            Étudiant en <strong>BTS SIO option SISR</strong> au lycée Pasteur Mont Roland à Dole, je me forme à l'administration
+            des <strong>systèmes et réseaux</strong>, avec un objectif clair : devenir <strong>pentester</strong>.
+          </p>
+          <div class="btns reveal d3">
+            <a href="#projets" class="btn btn--primary">Voir mes projets
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a href="docs/CV_Mathieu_Magarino.pdf" class="btn btn--ghost" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>
+              Télécharger mon CV <span class="sr-only">(PDF, nouvel onglet)</span>
+            </a>
+          </div>
+          <dl class="facts reveal d3">
+            <div><dt>1re année, 2026–2028</dt><dd>BTS SIO · SISR</dd></div>
+            <div><dt>Lycée Pasteur Mont Roland</dt><dd>Dole, Jura</dd></div>
+            <div><dt>Objectif professionnel</dt><dd>Pentester</dd></div>
+          </dl>
+        </div>
+
+        <aside class="card term hud reveal d2" aria-label="Fiche de profil">
+          <span class="hud__c hud__c--tl" aria-hidden="true"></span><span class="hud__c hud__c--tr" aria-hidden="true"></span>
+          <span class="hud__c hud__c--bl" aria-hidden="true"></span><span class="hud__c hud__c--br" aria-hidden="true"></span>
+          <div class="term__bar" aria-hidden="true"><i></i><i></i><i></i><span>profil.txt</span></div>
+          <div class="term__body">
+            <p class="term__cmd" aria-hidden="true"><span class="u">mathieu@sio</span>:<span class="p">~</span>$ cat profil.txt</p>
+            <dl class="term__kv">
+              <dt>Nom</dt><dd>Mathieu Magarino</dd>
+              <dt>Formation</dt><dd>BTS SIO, option SISR</dd>
+              <dt>Établissement</dt><dd>Lycée Pasteur Mont Roland, Dole</dd>
+              <dt>Spécialité</dt><dd>Systèmes et réseaux</dd>
+              <dt>Objectif</dt><dd class="hl">Pentester</dd>
+              <dt>Statut</dt><dd class="ok">Recherche de stage</dd>
+            </dl>
+          </div>
+          <div class="term__foot">
+            <div class="term__label"><span>Progression du BTS</span><span>1re année / 2</span></div>
+            <div class="meter" role="img" aria-label="Première année sur deux"><span class="meter__bar"></span></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+    <div class="filmband" aria-hidden="true"></div>
+
+    <!-- ================= PROFIL ================= -->
+    <section id="profil" aria-labelledby="profil-title">
+      <div class="container">
+        <header class="sec-head reveal">
+          <p class="eyebrow">01 · Profil</p>
+          <h2 id="profil-title">À propos</h2>
+        </header>
+        <div class="about">
+          <div class="card about__text reveal">
+            <p>
+              Étudiant en première année de <strong>BTS SIO option SISR</strong> au lycée Pasteur Mont Roland à Dole, je me forme
+              à l'administration des systèmes et des réseaux : déploiement de serveurs Linux, virtualisation, services web et
+              bases de données, gestion de parc et support aux utilisateurs.
+            </p>
+            <p>
+              J'ai d'abord suivi un <strong>baccalauréat général scientifique</strong> (mathématiques, physique-chimie, option NSI),
+              puis <strong>deux années de licence</strong> à l'Université de Franche-Comté. Ces années m'ont apporté une méthode de travail
+              rigoureuse et une première pratique de la programmation (Java, C, SQL), avant que je choisisse de me spécialiser
+              dans les infrastructures.
+            </p>
+            <p>
+              La <strong>cybersécurité</strong> est le domaine qui me motive le plus. Mon objectif est de devenir <strong>pentester</strong> :
+              comprendre comment un système est construit pour en identifier les faiblesses et aider à les corriger. Dans mes TP,
+              j'essaie de garder la sécurité en tête : compte aux droits limités, suppression du fichier d'installation,
+              liste des points à durcir.
+            </p>
+          </div>
+          <dl class="card kv reveal d1">
+            <div><dt>Formation</dt><dd>BTS SIO, 1re année</dd></div>
+            <div><dt>Option</dt><dd>SISR</dd></div>
+            <div><dt>Établissement</dt><dd>Lycée Pasteur Mont Roland, Dole</dd></div>
+            <div><dt>Objectif</dt><dd class="hl">Pentester</dd></div>
+            <div><dt>Langues</dt><dd>Français, anglais</dd></div>
+            <div><dt>Recherche</dt><dd>Stage de 1re année</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PARCOURS ================= -->
+    <section id="parcours" class="section--alt" aria-labelledby="parcours-title">
+      <div class="container">
+        <header class="sec-head reveal">
+          <p class="eyebrow">02 · Parcours</p>
+          <h2 id="parcours-title">Formation</h2>
+        </header>
+        <ol class="timeline">
+          <!-- Pour ajouter une étape (stage, diplôme…), copier un bloc <li class="card tl reveal"> -->
+          <li class="card tl tl--now reveal">
+            <h3>BTS SIO, option SISR <span class="badge badge--ok">En cours</span></h3>
+            <time datetime="2026">2026 – 2028</time>
+            <span class="tl__where">Lycée Pasteur Mont Roland, Dole (39)</span>
+            <p>Services Informatiques aux Organisations, option Solutions d'Infrastructure, Systèmes et Réseaux : virtualisation, administration de serveurs, bases de données, gestion de parc, support et sécurité des infrastructures.</p>
+          </li>
+          <li class="card tl reveal">
+            <h3>Licence Mathématiques et Physique-Chimie</h3>
+            <time datetime="2024">2024 – 2026</time>
+            <span class="tl__where">Université de Franche-Comté · 2 années</span>
+            <p>Mathématiques, programmation orientée objet en Java, bases de données SQL et développement web.</p>
+          </li>
+          <li class="card tl reveal">
+            <h3>Baccalauréat général</h3>
+            <time datetime="2021">2021 – 2024</time>
+            <span class="tl__where">Lycée Jean Michel</span>
+            <p>Spécialités Mathématiques et Physique-Chimie, option NSI (Numérique et Sciences Informatiques).</p>
+          </li>
+        </ol>
+        <div class="card callout reveal">
+          <div>
+            <h3>Recherche de stage</h3>
+            <p>Stage de première année de BTS SIO en systèmes, réseaux ou cybersécurité.</p>
+          </div>
+          <a href="#contact" class="btn btn--primary">Me contacter
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= COMPÉTENCES ================= -->
+    <section id="competences" aria-labelledby="comp-title">
+      <div class="container">
+        <header class="sec-head reveal">
+          <p class="eyebrow">03 · Compétences</p>
+          <h2 id="comp-title">Compétences</h2>
+          <p>Je suis en première année : ces compétences sont des bases. Chacune indique où je l'ai travaillée et à quel niveau : mise en œuvre lors d'un TP guidé, notions vues en cours, ou apprentissage en cours.</p>
+        </header>
+
+        <div class="legend reveal" role="group" aria-label="Filtrer les compétences par niveau">
+          <span class="legend__label">Niveau :</span>
+          <button class="filter" type="button" data-level-filter="all" aria-pressed="true">Toutes</button>
+          <button class="filter" type="button" data-level-filter="p" aria-pressed="false"><span class="lvl-dot lvl-dot--p" aria-hidden="true"></span>Mis en œuvre en TP</button>
+          <button class="filter" type="button" data-level-filter="a" aria-pressed="false"><span class="lvl-dot lvl-dot--a" aria-hidden="true"></span>Notions vues en cours</button>
+          <button class="filter" type="button" data-level-filter="e" aria-pressed="false"><span class="lvl-dot lvl-dot--e" aria-hidden="true"></span>En cours d'acquisition</button>
+        </div>
+        <p class="sr-only" id="skills-status" aria-live="polite"></p>
+
+        <div class="skills" id="skills-grid">
+          <article class="card skill reveal">
+            <div class="skill__head"><span class="skill__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01"/></svg></span><h3>Systèmes</h3></div>
+            <ul class="skill__list">
+              <li data-level="p"><span class="skill__name">Debian 13 : installation, mises à jour APT, vérification du système</span><span class="skill__src">TP GLPI</span><span class="lvl lvl--p">Mis en œuvre</span></li>
+              <li data-level="p"><span class="skill__name">Services systemd (activation, démarrage, état)</span><span class="skill__src">TP GLPI</span><span class="lvl lvl--p">Mis en œuvre</span></li>
+              <li data-level="p"><span class="skill__name">Propriétaires et permissions des fichiers (chown, chmod)</span><span class="skill__src">TP GLPI</span><span class="lvl lvl--p">Mis en œuvre</span></li>
+            </ul>
+          </article>
+
+          <article class="card skill reveal d1">
+            <div class="skill__head"><span class="skill__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v5M5 17v-2a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v2"/></svg></span><h3>Réseaux</h3></div>
+            <ul class="skill__list">
+              <li data-level="p"><span class="skill__name">Carte réseau d'une machine virtuelle en mode NAT</span><span class="skill__src">TP GLPI</span><span class="lvl lvl--p">Mis en œuvre</span></li>
+              <li data-level="e"><span class="skill__name">Modèle OSI, TCP/IP, adressage IPv4</span><span class="skill__src">BTS SIO</span><span class="lvl lvl--e">En cours</span></li>
+                          </ul>
+          </article>
+
+          <article class="card skill reveal d2">
+            <div class="skill__head"><span class="skill__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></span><h3>Administration</h3></div>
+            <ul class="skill__list">
+              <li data-level="p"><span class="skill__name">Pile LAMP : Apache, PHP 8.3 et ses extensions</span><span class="skill__src">TP GLPI</span><span class="lvl lvl--p">Mis en œuvre</span></li>
+              <li data-level="p"><span class="skill__name">GLPI : entités, profils et habilitations</span><span class="skill__src">TP GLPI</span><span class="lvl lvl--p">Mis en œuvre</span></li>
+              <li data-level="p"><span class="skill__name">Inventaire du matériel, des logiciels et des licences</span><span class="skill__src">TP GLPI</span><span class="lvl lvl--p">Mis en œuvre</span></li>
+              <li data-level="p"><span class="skill__name">Traitement d'un incident : ticket de la déclaration à la clôture</span><span class="skill__src">TP GLPI</span><span class="lvl lvl--p">Mis en œuvre</span></li>
+            </ul>
+          </article>
+
+          <article class="card skill reveal">
+            <div class="skill__head"><span class="skill__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></span><h3>Développement</h3></div>
+            <ul class="skill__list">
+              <li data-level="p"><span class="skill__name">C# / WPF : programmation événementielle, interface XAML</span><span class="skill__src">TP Combat de dés</span><span class="lvl lvl--p">Mis en œuvre</span></li>
+              <li data-level="a"><span class="skill__name">HTML / CSS</span><span class="skill__src">Sites réalisés en licence</span><span class="lvl lvl--a">Notions</span></li>
+              <li data-level="a"><span class="skill__name">Java : programmation orientée objet</span><span class="skill__src">Licence</span><span class="lvl lvl--a">Notions</span></li>
+              <li data-level="a"><span class="skill__name">C</span><span class="skill__src">Licence</span><span class="lvl lvl--a">Notions</span></li>
+              <li data-level="a"><span class="skill__name">Python</span><span class="skill__src">Lycée · option NSI</span><span class="lvl lvl--a">Notions</span></li>
+            </ul>
+          </article>
+
+          <article class="card skill reveal d1">
+            <div class="skill__head"><span class="skill__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><h3>Bases de données</h3></div>
+            <ul class="skill__list">
+              <li data-level="p"><span class="skill__name">MariaDB : création d'une base et d'un utilisateur, attribution des droits (GRANT)</span><span class="skill__src">TP GLPI</span><span class="lvl lvl--p">Mis en œuvre</span></li>
+              <li data-level="a"><span class="skill__name">SQL : requêtes SELECT et INSERT</span><span class="skill__src">Licence</span><span class="lvl lvl--a">Notions</span></li>
+            </ul>
+          </article>
+
+          <article class="card skill reveal d2">
+            <div class="skill__head"><span class="skill__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></span><h3>Cybersécurité</h3></div>
+            <ul class="skill__list">
+              <li data-level="p"><span class="skill__name">Principe du moindre privilège (compte de base de données dédié)</span><span class="skill__src">TP GLPI</span><span class="lvl lvl--p">Mis en œuvre</span></li>
+              <li data-level="p"><span class="skill__name">Premières mesures après installation (suppression du fichier d'installation)</span><span class="skill__src">TP GLPI</span><span class="lvl lvl--p">Mis en œuvre</span></li>
+              <li data-level="e"><span class="skill__name">Vulnérabilités web courantes : injection SQL, stockage des mots de passe</span><span class="skill__src">Objectif d'apprentissage</span><span class="lvl lvl--e">En cours</span></li>
+                          </ul>
+          </article>
+
+          <article class="card skill reveal">
+            <div class="skill__head"><span class="skill__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9l-3.8 3.8Z"/></svg></span><h3>Outils et environnements</h3></div>
+            <ul class="skill__list">
+              <li data-level="p"><span class="skill__name">VirtualBox : création et configuration d'une machine virtuelle</span><span class="skill__src">TP GLPI</span><span class="lvl lvl--p">Mis en œuvre</span></li>
+              <li data-level="p"><span class="skill__name">Terminal Linux (APT, systemctl, mariadb)</span><span class="skill__src">TP GLPI</span><span class="lvl lvl--p">Mis en œuvre</span></li>
+              <li data-level="p"><span class="skill__name">Visual Studio</span><span class="skill__src">TP Combat de dés</span><span class="lvl lvl--p">Mis en œuvre</span></li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="card soft reveal">
+          <span class="soft__k">Savoir-être</span>
+          <ul class="tags"><li>Sérieux</li><li>Motivation</li><li>Rigueur</li><li>Curiosité</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROJETS ================= -->
+    <section id="projets" class="section--alt" aria-labelledby="proj-title">
+      <div class="container">
+        <header class="sec-head reveal">
+          <p class="eyebrow">04 · Réalisations</p>
+          <h2 id="proj-title">Projets</h2>
+          <p>Chaque projet dispose d'une fiche détaillée : contexte, environnement, travail réalisé, difficultés, solutions et résultat. Les comptes rendus complets sont disponibles en PDF.</p>
+        </header>
+
+        <div class="projects">
+
+          <!-- ===================== PROJET : GLPI ===================== -->
+          <article class="card project reveal" aria-labelledby="p-glpi">
+            <div class="project__top">
+              <button class="shot" type="button" data-open-gallery="glpi" aria-label="Agrandir les captures du projet GLPI (5 images)">
+                <img src="assets/glpi-dashboard.jpg" alt="" width="1293" height="727" decoding="async">
+                <span class="shot__count" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="m21 15-5-5L5 19"/></svg>5 captures</span>
+              </button>
+              <div class="project__summary">
+                <div class="project__meta"><span class="badge badge--blue">BTS SIO · Bloc 1 · B1.1</span><time datetime="2026-11-29">29 novembre 2026</time></div>
+                <h3 id="p-glpi">Déploiement de GLPI : gestion de parc et support</h3>
+                <p class="project__pitch">TP guidé : mise en place complète d'un outil de gestion du parc informatique et des incidents pour TechSolutions, entreprise fictive de 30 collaborateurs répartis entre Dole et Lons.</p>
+                <dl class="kpis">
+                  <div class="kpi"><dt class="sr-only">Environnement</dt><dd><b>Debian 13</b><span>Pile LAMP virtualisée</span></dd></div>
+                  <div class="kpi"><dt class="sr-only">Organisation</dt><dd><b>3 entités</b><span>3 comptes, 3 profils</span></dd></div>
+                  <div class="kpi"><dt class="sr-only">Incident</dt><dd><b>1 ticket</b><span>traité de bout en bout (scénario simulé)</span></dd></div>
+                </dl>
+                <ul class="tags" aria-label="Technologies"><li>Debian 13</li><li>VirtualBox</li><li>Apache</li><li>MariaDB</li><li>PHP 8.3</li><li>GLPI 10</li></ul>
+                <div class="project__actions">
+                  <a href="docs/Compte_rendu_TP_GLPI.pdf" class="btn btn--primary btn--sm" target="_blank" rel="noopener">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
+                    Compte rendu <span class="sr-only">du projet GLPI</span> (PDF)</a>
+                  <button class="btn btn--ghost btn--sm" type="button" data-open-gallery="glpi">Voir les captures</button>
+                </div>
+              </div>
+            </div>
+            <details class="sheet">
+              <summary><span class="sheet__t">Fiche projet détaillée <small>contexte, environnement, difficultés, résultat</small></span><span class="sheet__chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+              <div class="sheet__body">
+                <div class="block">
+                  <h4><span class="n">01</span>Contexte et objectif</h4>
+                  <p>TechSolutions ne dispose d'aucune traçabilité de son parc informatique ni de ses pannes : personne ne sait précisément quel matériel est en service, qui l'utilise, ni quelles licences ont été achetées.</p>
+                  <p>Placé au sein de la DSI, je devais déployer GLPI puis l'utiliser dans un scénario complet, de l'inventaire au traitement d'un incident.</p>
+                </div>
+                <div class="block">
+                  <h4><span class="n">02</span>Problématique technique</h4>
+                  <p>GLPI est une application web en PHP qui s'appuie sur une base MariaDB. Il fallait donc préparer un serveur complet (système, serveur web, base de données, interpréteur PHP), puis modéliser l'organisation de l'entreprise de façon à ce que chacun n'accède qu'à son périmètre.</p>
+                </div>
+                <div class="block">
+                  <h4><span class="n">03</span>Environnement</h4>
+                  <dl class="specs">
+                    <dt>Hyperviseur</dt><dd>VirtualBox (type 2)</dd>
+                    <dt>Machine</dt><dd>Debian 13.8 « Trixie », 4 Go de RAM, 2 processeurs, disque de 40 Go</dd>
+                    <dt>Réseau</dt><dd>Carte en mode NAT, accès à GLPI par <code>localhost</code></dd>
+                  </dl>
+                </div>
+                <div class="block">
+                  <h4><span class="n">04</span>Technologies</h4>
+                  <dl class="specs">
+                    <dt>Web</dt><dd>Apache 2.4.71</dd>
+                    <dt>Base</dt><dd>MariaDB 11.8.9</dd>
+                    <dt>Langage</dt><dd>PHP 8.3.37 et 11 extensions (mysql, gd, intl, ldap, apcu…)</dd>
+                    <dt>Application</dt><dd>GLPI 10.0.16</dd>
+                  </dl>
+                </div>
+                <div class="block block--wide">
+                  <h4><span class="n">05</span>Travail réalisé</h4>
+                  <ul class="checklist">
+                    <li>Création de la machine virtuelle, installation et mise à jour de Debian 13</li>
+                    <li>Installation et vérification d'Apache, de MariaDB et de PHP 8.3 (services activés au démarrage)</li>
+                    <li>Création de la base <code>glpidb</code> en utf8mb4 et d'un compte <code>glpi_user</code> limité à cette base (moindre privilège)</li>
+                    <li>Déploiement de GLPI dans la racine web, attribution des droits à <code>www-data</code>, assistant d'installation, suppression de <code>install.php</code></li>
+                    <li>Arborescence des entités : TechSolutions, Siège - Dole et Agence - Lons</li>
+                    <li>Création de trois comptes avec les profils Super-Admin, Technician et Self-Service</li>
+                    <li>Inventaire du poste PC-DEV-01 (Dell OptiPlex 7090), du logiciel Microsoft Office 2021 Business et de sa licence</li>
+                    <li>Simulation d'un incident « écran noir au démarrage » : déclaration, attribution, suivi, solution, validation et clôture</li>
+                  </ul>
+                </div>
+                <div class="block block--wide">
+                  <h4><span class="n">06–07</span>Difficultés rencontrées et solutions apportées</h4>
+                  <div class="issues">
+                    <div class="issue">
+                      <div><b>Difficulté</b>Le cloisonnement des entités empêchait le technicien du siège de voir le ticket créé par une utilisatrice de l'agence de Lons.</div>
+                      <div><b>Solution</b>Ajout d'une habilitation Self-Service sur le siège et ouverture de la liaison « Tous les éléments ». J'ai documenté les effets de bord de ce choix et proposé une alternative plus propre : une habilitation récursive pour le technicien.</div>
+                    </div>
+                    <div class="issue">
+                      <div><b>Difficulté</b>PHP 8.3, exigé par le sujet, n'est pas fourni par les dépôts de Debian 13, qui proposent PHP 8.4.</div>
+                      <div><b>Solution</b>Installation depuis un dépôt complémentaire, la branche 10.0 de GLPI n'étant compatible qu'avec PHP 8.3 au maximum.</div>
+                    </div>
+                    <div class="issue">
+                      <div><b>Difficulté</b><code>apt update</code> signalait une erreur sur une source « cdrom » laissée par l'installateur.</div>
+                      <div><b>Solution</b>Diagnostic : erreur non bloquante, les dépôts en ligne étant lus correctement. Correctif identifié : commenter cette ligne dans les sources d'APT.</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="block">
+                  <h4><span class="n">08</span>Résultat obtenu</h4>
+                  <p>GLPI est opérationnel. Dans le scénario simulé, le ticket n°1 a été pris en compte en 3 minutes, résolu en 8 minutes et clos en 11 minutes. Son historique compte 17 entrées. La licence Office est affectée au poste et expire le 29 novembre 2027.</p>
+                  <p class="note">Améliorations identifiées : changer les mots de passe par défaut, passer en HTTPS, sortir les données de la racine web, activer <code>session.cookie_httponly</code> et mettre en place des sauvegardes.</p>
+                </div>
+                <div class="block">
+                  <h4><span class="n">09</span>Compétences acquises</h4>
+                  <ul class="checklist">
+                    <li>Virtualisation et administration de base d'un serveur Linux</li>
+                    <li>Création d'une base de données et d'un compte aux droits limités</li>
+                    <li>Déploiement et configuration d'une application web</li>
+                    <li>Gestion de parc, des licences et du cycle de vie d'un incident</li>
+                    <li>Raisonnement sur les droits et le cloisonnement</li>
+                  </ul>
+                </div>
+                <div class="block block--wide">
+                  <h4><span class="n">10</span>Captures et documentation</h4>
+                  <div class="docs">
+                    <a href="docs/Compte_rendu_TP_GLPI.pdf" class="btn btn--primary btn--sm" target="_blank" rel="noopener">Compte rendu complet (PDF, 45 pages)</a>
+                    <button class="btn btn--ghost btn--sm" type="button" data-open-gallery="glpi">Galerie de captures</button>
+                  </div>
+                </div>
+              </div>
+            </details>
+          </article>
+
+          <!-- ===================== PROJET : COMBAT DE DÉS ===================== -->
+          <article class="card project reveal" aria-labelledby="p-des">
+            <div class="project__top">
+              <button class="shot shot--contain" type="button" data-open-gallery="des" aria-label="Agrandir les captures de l'application Combat de dés (4 images)">
+                <img src="assets/des-cover.jpg" alt="" width="1266" height="696" loading="lazy" decoding="async">
+                <span class="shot__count" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="m21 15-5-5L5 19"/></svg>4 captures</span>
+              </button>
+              <div class="project__summary">
+                <div class="project__meta"><span class="badge badge--cyan">BTS SIO · C# / WPF</span><span class="date">2026</span></div>
+                <h3 id="p-des">Combat de dés : application de bureau en C#</h3>
+                <p class="project__pitch">Jeu de dés à deux joueurs développé avec WPF en programmation événementielle. Chaque joueur a 3 points de vie et le plus petit lancer en perd un.</p>
+                <dl class="kpis">
+                  <div class="kpi"><dt class="sr-only">Interface</dt><dd><b>3 pages</b><span>accueil, règles, jeu</span></dd></div>
+                  <div class="kpi"><dt class="sr-only">Événements</dt><dd><b>6 méthodes</b><span>d'événements</span></dd></div>
+                  <div class="kpi"><dt class="sr-only">Tests</dt><dd><b>7 / 7</b><span>tests de fonctionnement validés</span></dd></div>
+                </dl>
+                <ul class="tags" aria-label="Technologies"><li>C#</li><li>WPF</li><li>XAML</li><li>Visual Studio</li></ul>
+                <div class="project__actions">
+                  <a href="docs/Compte_rendu_Combat_de_des.pdf" class="btn btn--primary btn--sm" target="_blank" rel="noopener">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
+                    Compte rendu <span class="sr-only">du projet Combat de dés</span> (PDF)</a>
+                  <button class="btn btn--ghost btn--sm" type="button" data-open-gallery="des">Voir les captures</button>
+                </div>
+              </div>
+            </div>
+            <details class="sheet">
+              <summary><span class="sheet__t">Fiche projet détaillée <small>contexte, environnement, difficultés, résultat</small></span><span class="sheet__chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+              <div class="sheet__body">
+                <div class="block">
+                  <h4><span class="n">01</span>Contexte et objectif</h4>
+                  <p>TP de BTS SIO : réaliser en C# avec WPF un jeu à deux joueurs. Chaque joueur saisit un pseudo d'au moins 6 caractères. À chaque tour, le plus petit lancer de dé fait perdre 1 point de vie, et la partie s'arrête quand un joueur tombe à 0.</p>
+                </div>
+                <div class="block">
+                  <h4><span class="n">02</span>Problématique technique</h4>
+                  <p>Concevoir un programme qui ne s'exécute pas de haut en bas mais réagit aux actions de l'utilisateur. Il fallait aussi relier l'interface XAML au code C#, naviguer entre plusieurs pages et transmettre des données d'une page à l'autre.</p>
+                </div>
+                <div class="block">
+                  <h4><span class="n">03</span>Environnement</h4>
+                  <dl class="specs">
+                    <dt>IDE</dt><dd>Visual Studio</dd>
+                    <dt>Projet</dt><dd>Application WPF « CombatdeDes »</dd>
+                    <dt>Structure</dt><dd>MainWindow et trois pages : PageAccueil, Regles, PageJeu</dd>
+                  </dl>
+                </div>
+                <div class="block">
+                  <h4><span class="n">04</span>Technologies</h4>
+                  <dl class="specs">
+                    <dt>Langages</dt><dd>C#, XAML</dd>
+                    <dt>Navigation</dt><dd><code>Frame</code>, <code>NavigationService</code></dd>
+                    <dt>Événements</dt><dd><code>Click</code>, <code>TextChanged</code></dd>
+                    <dt>Aléatoire</dt><dd><code>Random.Next(1, 7)</code></dd>
+                  </dl>
+                </div>
+                <div class="block block--wide">
+                  <h4><span class="n">05</span>Travail réalisé</h4>
+                  <ul class="checklist">
+                    <li>Interface en XAML : une fenêtre principale qui affiche trois pages dans un même cadre</li>
+                    <li>Contrôle des pseudos en temps réel : le bouton de lancement ne s'active qu'avec deux pseudos valides</li>
+                    <li>Transmission des pseudos à la page de jeu via le constructeur de <code>PageJeu</code></li>
+                    <li>Tirage aléatoire, comparaison des dés, gestion des points de vie, fin de partie et bouton Rejouer</li>
+                    <li>Convention de nommage des composants (préfixes <code>txt</code> et <code>btn</code>) et plan de tests</li>
+                  </ul>
+                </div>
+                <div class="block block--wide">
+                  <h4><span class="n">06–07</span>Difficultés rencontrées et solutions apportées</h4>
+                  <div class="issues">
+                    <div class="issue">
+                      <div><b>Difficulté</b>Comprendre comment un bouton déclaré dans le XAML déclenche du code situé dans un autre fichier.</div>
+                      <div><b>Solution</b>Déclarer l'événement dans la balise (par exemple <code>Click="btnCommencer_Click"</code>), écrire la méthode du même nom dans le fichier <code>.xaml.cs</code> et utiliser <code>x:Name</code> pour manipuler le composant.</div>
+                    </div>
+                    <div class="issue">
+                      <div><b>Difficulté</b>Les points de vie existent à deux endroits : dans les variables de calcul et dans les textes affichés.</div>
+                      <div><b>Solution</b>Mettre à jour l'affichage après chaque lancer, en plus des variables, puisque changer une variable ne met pas l'écran à jour.</div>
+                    </div>
+                    <div class="issue">
+                      <div><b>Difficulté</b>Afficher sur la page de jeu les pseudos saisis sur la page d'accueil, qui est une autre classe.</div>
+                      <div><b>Solution</b>Ajouter deux paramètres au constructeur de <code>PageJeu</code> et créer la page avec les pseudos au moment du clic.</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="block">
+                  <h4><span class="n">08</span>Résultat obtenu</h4>
+                  <p>L'application fonctionne et les 7 tests de fonctionnement sont validés.</p>
+                  <p class="note">Limites identifiées : trois règles affichées sur la page des règles (dégâts variables, mort subite, bonus chance) ne sont pas encore programmées. Elles sont listées comme évolutions.</p>
+                </div>
+                <div class="block">
+                  <h4><span class="n">09</span>Compétences acquises</h4>
+                  <ul class="checklist">
+                    <li>Programmation événementielle</li>
+                    <li>Séparation entre l'interface (XAML) et la logique (C#)</li>
+                    <li>Navigation entre pages et passage de données</li>
+                    <li>Conception et exécution d'un plan de tests</li>
+                  </ul>
+                </div>
+                <div class="block block--wide">
+                  <h4><span class="n">10</span>Captures et documentation</h4>
+                  <div class="docs">
+                    <a href="docs/Compte_rendu_Combat_de_des.pdf" class="btn btn--primary btn--sm" target="_blank" rel="noopener">Compte rendu complet (PDF, 17 pages)</a>
+                    <button class="btn btn--ghost btn--sm" type="button" data-open-gallery="des">Galerie de captures</button>
+                  </div>
+                </div>
+              </div>
+            </details>
+          </article>
+
+          <!-- ===================== PROJET : MESSAGERIE JAVA ===================== -->
+          <article class="card project reveal" aria-labelledby="p-java">
+            <div class="project__top">
+              <div class="code" role="img" aria-label="Exemple d'exécution de la messagerie en console : inscription d'un utilisateur">
+                <div class="code__bar" aria-hidden="true"><i></i><i></i><i></i><span>Application.java · console</span></div>
+<pre aria-hidden="true"><span class="c1">$</span> java Application
+<span class="c4">// ouverture de la connexion à la base</span>
+<span class="c2">Etes vous inscrit (oui/non) ? :</span> non
+<span class="c2">Entrez un login :</span> <span class="c3">mathieu</span>
+<span class="c2">Entrez un mdp :</span> <span class="c3">••••••••</span>
+<span class="c4">// INSERT INTO UTILISATEUR …</span></pre>
+              </div>
+              <div class="project__summary">
+                <div class="project__meta"><span class="badge badge--gold">Licence · Java + SQL</span><span class="date">Université de Franche-Comté</span></div>
+                <h3 id="p-java">Messagerie en console (Java et SQL)</h3>
+                <p class="project__pitch">Mini-projet de licence, non finalisé : une messagerie en mode console reliée à une base de données relationnelle. La fiche détaille ce qui reste à corriger, notamment côté sécurité.</p>
+                <dl class="kpis">
+                  <div class="kpi"><dt class="sr-only">Tables</dt><dd><b>3 tables</b><span>utilisateurs, messages, destinataires</span></dd></div>
+                  <div class="kpi"><dt class="sr-only">Statut</dt><dd><b>Prototype</b><span>non finalisé</span></dd></div>
+                  <div class="kpi"><dt class="sr-only">Langages</dt><dd><b>Java · SQL</b><span>application console</span></dd></div>
+                </dl>
+                <ul class="tags" aria-label="Technologies"><li>Java</li><li>SQL</li><li>Console</li></ul>
+              </div>
+            </div>
+            <details class="sheet">
+              <summary><span class="sheet__t">Fiche projet détaillée <small>contexte, travail réalisé, points à corriger</small></span><span class="sheet__chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+              <div class="sheet__body">
+                <div class="block">
+                  <h4><span class="n">01</span>Contexte et objectif</h4>
+                  <p>Mini-projet réalisé en licence : une application Java en mode console qui permet de créer un compte, de se connecter et de consulter les messages reçus. Elle s'appuie sur une base relationnelle (tables UTILISATEUR, MESSAGE et DESTINATAIRE) et sur une classe utilitaire d'accès aux données.</p>
+                </div>
+                <div class="block">
+                  <h4><span class="n">02</span>Problématique technique</h4>
+                  <p>Échanger avec une base de données depuis un programme Java : ouvrir une connexion, exécuter des requêtes de lecture et d'écriture, puis exploiter les résultats ligne par ligne.</p>
+                </div>
+                <div class="block">
+                  <h4><span class="n">03–04</span>Environnement et technologies</h4>
+                  <dl class="specs">
+                    <dt>Langage</dt><dd>Java, application console</dd>
+                    <dt>Données</dt><dd>Serveur de base de données de l'université, requêtes SQL (SELECT, INSERT)</dd>
+                  </dl>
+                </div>
+                <div class="block">
+                  <h4><span class="n">05</span>Travail réalisé</h4>
+                  <ul class="checklist">
+                    <li>Ouverture de la connexion à la base</li>
+                    <li>Menu d'inscription et de connexion</li>
+                    <li>Requêtes de lecture des utilisateurs et d'insertion d'un compte</li>
+                    <li>Début de la fonction de consultation des messages (jointure sur trois tables)</li>
+                  </ul>
+                </div>
+                <div class="block block--wide">
+                  <h4><span class="n">06–07</span>Points à corriger</h4>
+                  <div class="issues">
+                    <div class="issue">
+                      <div><b>Problème</b>À la connexion, les identifiants saisis ne sont jamais comparés à ceux de la base : l'authentification n'est pas vérifiée.</div>
+                      <div><b>Correction</b>Rechercher l'utilisateur par son identifiant, puis comparer l'empreinte du mot de passe saisi à celle qui est enregistrée.</div>
+                    </div>
+                    <div class="issue">
+                      <div><b>Problème</b>La requête d'insertion n'utilise pas les valeurs saisies, et la construction de requêtes par concaténation exposerait à l'injection SQL.</div>
+                      <div><b>Correction</b>Utiliser des requêtes préparées avec paramètres (<code>PreparedStatement</code>).</div>
+                    </div>
+                    <div class="issue">
+                      <div><b>Problème</b>Les mots de passe sont prévus pour être stockés en clair.</div>
+                      <div><b>Correction</b>Les stocker sous forme d'empreinte avec un algorithme adapté (bcrypt ou Argon2).</div>
+                    </div>
+                    <div class="issue">
+                      <div><b>Problème</b>L'adresse du serveur et les identifiants de la base sont écrits en dur dans le code source.</div>
+                      <div><b>Correction</b>Les placer dans un fichier de configuration exclu du dépôt de code.</div>
+                    </div>
+                    <div class="issue">
+                      <div><b>Problème</b>La jointure de la requête de lecture des messages est mal formée, et la méthode ne renvoie pas de résultat.</div>
+                      <div><b>Correction</b>Écrire les conditions de jointure explicitement et renvoyer la liste des messages.</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="block">
+                  <h4><span class="n">08</span>Résultat obtenu</h4>
+                  <p>Le prototype n'a pas été finalisé : l'authentification et la lecture des messages ne fonctionnent pas encore. Le corriger fait partie de mes objectifs d'apprentissage.</p>
+                </div>
+                <div class="block">
+                  <h4><span class="n">09–10</span>Compétences et documentation</h4>
+                  <ul class="checklist">
+                    <li>Accès à une base de données depuis Java</li>
+                    <li>Première approche des bonnes pratiques de sécurité dans le code (requêtes préparées, mots de passe hachés)</li>
+                  </ul>
+                  <p class="note">Code source non publié : il contient des informations de connexion à une base universitaire.</p>
+                </div>
+              </div>
+            </details>
+          </article>
+          <!-- Pour ajouter un projet : copier un bloc <article class="card project reveal"> complet et l'adapter. -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= LABORATOIRE ================= -->
+    <section id="laboratoire" aria-labelledby="lab-title">
+      <div class="container">
+        <header class="sec-head reveal">
+          <p class="eyebrow">05 · Laboratoire</p>
+          <h2 id="lab-title">Environnements de travail</h2>
+          <p>Les environnements utilisés pendant mes TP.</p>
+        </header>
+        <div class="labs">
+          <article class="card lab reveal">
+            <div class="lab__head">
+              <div><h3>Serveur GLPI virtualisé</h3><p class="lab__sub">Machine Debian-GLPI_MAGARINO</p></div>
+              <span class="badge badge--blue">Linux</span>
+            </div>
+            <dl class="specs">
+              <dt>Hyperviseur</dt><dd>VirtualBox</dd>
+              <dt>Système</dt><dd>Debian 13.8 « Trixie », bureau GNOME</dd>
+              <dt>Ressources</dt><dd>4 Go de RAM, 2 processeurs, disque VDI de 40 Go</dd>
+              <dt>Réseau</dt><dd>Intel PRO/1000 MT, mode NAT</dd>
+              <dt>Services</dt><dd>Apache 2.4.71, MariaDB 11.8.9, PHP 8.3.37, GLPI 10.0.16</dd>
+            </dl>
+            <div class="lab__diagram" role="img" aria-label="Chaîne de traitement d'une requête : navigateur, Apache, PHP, MariaDB">
+              <span class="lab__node">Navigateur</span><span class="lab__arrow" aria-hidden="true">→</span>
+              <span class="lab__node lab__node--a">Apache</span><span class="lab__arrow" aria-hidden="true">→</span>
+              <span class="lab__node lab__node--a">PHP 8.3</span><span class="lab__arrow" aria-hidden="true">→</span>
+              <span class="lab__node lab__node--a">MariaDB</span>
+            </div>
+          </article>
+          <article class="card lab reveal d1">
+            <div class="lab__head">
+              <div><h3>Poste de développement</h3><p class="lab__sub">Applications de bureau en C#</p></div>
+              <span class="badge badge--cyan">Windows · .NET</span>
+            </div>
+            <dl class="specs">
+              <dt>IDE</dt><dd>Visual Studio</dd>
+              <dt>Projet</dt><dd>Application WPF « CombatdeDes »</dd>
+              <dt>Langages</dt><dd>C# pour la logique, XAML pour l'interface</dd>
+              <dt>Organisation</dt><dd>Une fenêtre principale, trois pages, un fichier de code par page</dd>
+            </dl>
+            <div class="lab__diagram" role="img" aria-label="Architecture : la fenêtre principale affiche les pages Accueil, Règles et Jeu">
+              <span class="lab__node lab__node--a">MainWindow</span><span class="lab__arrow" aria-hidden="true">→</span>
+              <span class="lab__node">Accueil</span><span class="lab__node">Règles</span><span class="lab__node">Jeu</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VEILLE TECHNOLOGIQUE ================= -->
+    <section id="veille" class="section--alt" aria-labelledby="veille-title">
+      <div class="container">
+        <header class="sec-head reveal">
+          <p class="eyebrow">06 · Veille technologique</p>
+          <h2 id="veille-title">Cybersécurité et administration système</h2>
+          <p>Ma veille démarre cette année. Elle portera sur les menaces et les bonnes pratiques liées aux systèmes que j'apprends à administrer.</p>
+        </header>
+
+        <div class="watch">
+          <article class="card w-topic reveal">
+            <h3 class="panel-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Sujet étudié</h3>
+            <p>Thème : <strong>la cybersécurité appliquée à l'administration des systèmes</strong>. Trois axes prévus :</p>
+            <ol class="axes">
+              <li><span>01</span>Les vulnérabilités des applications web et de gestion, comme GLPI, et leurs correctifs</li>
+              <li><span>02</span>Le durcissement des serveurs Linux et des services exposés (Apache, bases de données)</li>
+              <li><span>03</span>Les alertes de sécurité publiées par les autorités et leurs recommandations</li>
+            </ol>
+          </article>
+
+          <article class="card w-why reveal d1">
+            <h3 class="panel-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>Pourquoi ce sujet</h3>
+            <p>Un administrateur qui installe un service le rend aussi attaquable : une version non corrigée, un mot de passe par défaut ou un fichier d'installation oublié suffit à ouvrir une brèche.</p>
+            <p>Suivre ces sujets permet de corriger avant d'être exposé. C'est aussi le point de départ du métier de pentester, qui consiste à rechercher précisément ces faiblesses.</p>
+          </article>
+
+          <article class="card w-sources reveal">
+            <h3 class="panel-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>Sources de référence</h3>
+            <ul class="links">
+              <li><a href="https://www.cert.ssi.gouv.fr/" target="_blank" rel="noopener noreferrer"><span><b>CERT-FR</b><small>Alertes et avis de sécurité officiels</small></span><span class="ext" aria-hidden="true">↗</span></a></li>
+              <li><a href="https://cyber.gouv.fr/" target="_blank" rel="noopener noreferrer"><span><b>ANSSI</b><small>Guides de bonnes pratiques et de durcissement</small></span><span class="ext" aria-hidden="true">↗</span></a></li>
+              <li><a href="https://nvd.nist.gov/" target="_blank" rel="noopener noreferrer"><span><b>NVD (NIST)</b><small>Base de référence des vulnérabilités (CVE)</small></span><span class="ext" aria-hidden="true">↗</span></a></li>
+              <li><a href="https://github.com/glpi-project/glpi/security/advisories" target="_blank" rel="noopener noreferrer"><span><b>Avis de sécurité GLPI</b><small>Failles et correctifs de l'outil déployé en TP</small></span><span class="ext" aria-hidden="true">↗</span></a></li>
+              <li><a href="https://www.cybermalveillance.gouv.fr/" target="_blank" rel="noopener noreferrer"><span><b>Cybermalveillance.gouv.fr</b><small>Menaces courantes et prévention</small></span><span class="ext" aria-hidden="true">↗</span></a></li>
+              <li><a href="https://thehackernews.com/" target="_blank" rel="noopener noreferrer"><span><b>The Hacker News</b><small>Actualité internationale (en anglais)</small></span><span class="ext" aria-hidden="true">↗</span></a></li>
+            </ul>
+          </article>
+
+          <article class="card w-method reveal d1">
+            <h3 class="panel-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Méthode</h3>
+            <ol class="steps">
+              <li><span><b>Collecter</b> : suivre les publications des sources de référence.</span></li>
+              <li><span><b>Sélectionner</b> : retenir les actualités liées aux trois axes.</span></li>
+              <li><span><b>Analyser</b> : résumer, expliquer l'enjeu et évaluer les risques.</span></li>
+              <li><span><b>En tirer les conséquences</b> : mesures techniques et de sécurité à appliquer.</span></li>
+            </ol>
+          </article>
+
+          <article class="card w-feed reveal">
+            <h3 class="panel-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Fiches de veille</h3>
+            <div class="feed" id="feed">
+              <div class="feed__empty">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                <p>Première fiche en préparation. Les fiches seront publiées au fil de l'année. Chacune présente l'actualité retenue, sa source, mon analyse personnelle et ses conséquences techniques et sécuritaires.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= OBJECTIFS & CERTIFICATIONS ================= -->
+    <section id="objectifs" aria-labelledby="obj-title">
+      <div class="container">
+        <header class="sec-head reveal">
+          <p class="eyebrow">07 · Objectifs</p>
+          <h2 id="obj-title">Objectifs professionnels</h2>
+        </header>
+        <div class="goals">
+          <article class="card goal reveal">
+            <p class="goal__when">Court terme · 2026–2027</p>
+            <h3>Première expérience</h3>
+            <ul class="checklist">
+              <li>Réaliser mon stage de première année en systèmes, réseaux ou sécurité</li>
+              <li>Consolider les bases réseau : TCP/IP, adressage, services</li>
+            </ul>
+          </article>
+          <article class="card goal reveal d1">
+            <p class="goal__when">Moyen terme · 2028</p>
+            <h3>Diplôme et spécialisation</h3>
+            <ul class="checklist">
+              <li>Obtenir le BTS SIO option SISR</li>
+              <li>Me former aux tests d'intrusion sur des plateformes d'entraînement légales</li>
+            </ul>
+          </article>
+          <article class="card goal goal--long reveal d2">
+            <p class="goal__when">Long terme</p>
+            <h3>Pentester</h3>
+            <ul class="checklist">
+              <li>Auditer la sécurité des systèmes et des applications</li>
+              <li>Aider les organisations à corriger leurs vulnérabilités</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="card certs reveal">
+          <h3 class="panel-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8"/></svg>Certifications visées</h3>
+          <!-- Une fois obtenue : remplacer <span class="badge badge--muted">Visée</span> par <span class="badge badge--ok">Obtenue · année</span> -->
+          <ul class="certs__grid">
+            <li class="cert"><b>PIX</b><span>Certification des compétences numériques</span><span class="badge badge--muted">Visée</span></li>
+            <li class="cert"><b>SecNumacadémie</b><span>MOOC de l'ANSSI, initiation à la sécurité</span><span class="badge badge--muted">Visée</span></li>
+            <li class="cert"><b>Cisco CCNA</b><span>Réseaux, routage et commutation</span><span class="badge badge--muted">Visée</span></li>
+            <li class="cert"><b>Root-Me / TryHackMe</b><span>Plateformes d'entraînement au pentest</span><span class="badge badge--muted">Prévu</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CENTRES D'INTÉRÊT ================= -->
+    <section id="interets" class="section--alt" aria-labelledby="int-title">
+      <div class="container">
+        <header class="sec-head reveal">
+          <p class="eyebrow">08 · Centres d'intérêt</p>
+          <h2 id="int-title">En dehors de l'informatique</h2>
+        </header>
+        <ul class="interests">
+          <li class="card interest c-blue reveal">
+            <span class="interest__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
+            <h3>Géographie</h3>
+            <p>Comprendre les territoires, les cartes et l'organisation du monde.</p>
+          </li>
+          <li class="card interest c-cyan reveal d1">
+            <span class="interest__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg></span>
+            <h3>Géopolitique</h3>
+            <p>Suivre l'actualité internationale et les relations entre les États.</p>
+          </li>
+          <li class="card interest c-gold reveal d2">
+            <span class="interest__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="m3 7 3-4M9 7l3-4M15 7l3-4"/></svg></span>
+            <h3>Cinéma</h3>
+            <p>Un intérêt pour la narration, la mise en scène et l'image.</p>
+          </li>
+          <li class="card interest c-violet reveal d3">
+            <span class="interest__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3M15 12h.01M18 11h.01"/></svg></span>
+            <h3>Jeux vidéo</h3>
+            <p>En particulier les jeux narratifs, pour leur écriture et leurs choix scénaristiques.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <header class="sec-head reveal">
+          <p class="eyebrow">09 · Contact</p>
+          <h2 id="contact-title">Me contacter</h2>
+        </header>
+        <div class="contact__grid">
+          <div class="card contact__main reveal">
+            <h3>Vous proposez un stage en systèmes, réseaux ou cybersécurité ?</h3>
+            <p>Je suis disponible pour échanger sur votre besoin et vous présenter mes travaux plus en détail.</p>
+            <div class="mailbox">
+              <span class="mailbox__addr">mathieumagarino25@gmail.com</span>
+              <button class="copy" id="copyBtn" type="button" data-copy="mathieumagarino25@gmail.com">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+                Copier <span class="sr-only">l'adresse email</span>
+              </button>
+            </div>
+            <div class="btns">
+              <a href="mailto:mathieumagarino25@gmail.com?subject=Proposition%20de%20stage%20-%20BTS%20SIO%20SISR" class="btn btn--primary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                Envoyer un email</a>
+              <a href="docs/CV_Mathieu_Magarino.pdf" class="btn btn--ghost" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>
+                Télécharger mon CV <span class="sr-only">(PDF, nouvel onglet)</span></a>
+            </div>
+          </div>
+          <ul class="card contact__info reveal d1">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+              <span><span class="ci-k">Email</span><span class="ci-v"><a href="mailto:mathieumagarino25@gmail.com">mathieumagarino25@gmail.com</a></span></span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+              <span><span class="ci-k">Localisation</span><span class="ci-v">Dole (39100), Jura</span></span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>
+              <span><span class="ci-k">Formation</span><span class="ci-v">BTS SIO SISR, lycée Pasteur Mont Roland</span></span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>
+              <span><span class="ci-k">Recherche</span><span class="ci-v">Stage de 1re année</span></span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© <span id="year">2026</span> Mathieu Magarino · BTS SIO SISR · Lycée Pasteur Mont Roland, Dole</p>
+      <p>Site statique, sans cookie ni traceur</p>
+    </div>
+  </footer>
+
+  <button class="totop" id="totop" type="button" aria-label="Revenir en haut de la page">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>
+  </button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Visionneuse de captures -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visionneuse de captures" aria-hidden="true">
+    <button class="lb-btn lb-close" id="lbClose" type="button" aria-label="Fermer la visionneuse"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <button class="lb-btn lb-prev" id="lbPrev" type="button" aria-label="Capture précédente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+    <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+    <button class="lb-btn lb-next" id="lbNext" type="button" aria-label="Capture suivante"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+  </div>
+
+  <!-- Contenu des galeries (modifiable sans toucher au JavaScript) -->
+  <template data-gallery="glpi">
+    <img src="assets/glpi-dashboard.jpg" alt="Tableau de bord de GLPI et recommandations de sécurité après installation">
+    <img src="assets/glpi-apache.jpg" alt="Activation et vérification du service Apache">
+    <img src="assets/glpi-mariadb.jpg" alt="Création de la base glpidb et du compte glpi_user">
+    <img src="assets/glpi-install.jpg" alt="Fin de l'assistant d'installation de GLPI">
+    <img src="assets/glpi-ticket.jpg" alt="Ticket d'incident validé par l'utilisatrice et clos">
+  </template>
+  <template data-gallery="des">
+    <img src="assets/des-accueil.jpg" alt="Accueil : contrôle des pseudos, 6 caractères minimum">
+    <img src="assets/des-regles.jpg" alt="Page des règles du jeu">
+    <img src="assets/des-partie.jpg" alt="Partie en cours : le plus petit dé fait perdre 1 point de vie">
+    <img src="assets/des-fin.jpg" alt="Fin de partie : le gagnant est annoncé et le lancer est bloqué">
+  </template>
+</body>
+</html>
